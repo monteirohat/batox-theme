@@ -108,6 +108,8 @@ Learned on the console (Batocera 43.1); each one cost a round of screenshots:
   '/y.jpg')"` on an element, with the variables outside the quotes. Declared a second time under
   the same name, an element takes the new values: this is how a system with a background of the
   theme's own drops the tint its photo would get.
+- **A variable can depend on a condition**: `if="exists('...')"` works on a variable too, and the
+  last one that applies wins. This is how `carbonArt` finds Carbon on Batocera and on RetroBat.
 - **Element names are case sensitive**: `<webimage>` draws, `<webImage>` is skipped with only a
   warning in the log. `tools/check.py` checks every view's elements against the engine's list.
 - **`controllerActivity` gives each device a square** as tall as its box and centers the image
@@ -402,9 +404,10 @@ transparency, 5 px apart, from the home's row top (0.208) to a little above the 
 |---|---|---|
 | `background.jpg` | 1920×1080, under 300 KB | behind the home when the system is selected |
 
-The logos are those of Carbon, the theme every Batocera has, read in place from
-`/usr/share/emulationstation/themes/es-theme-carbon/art` and never copied. The backgrounds are
-the theme's own.
+The logos are those of Carbon, the default theme, read in place and never copied. `carbonArt`
+in `_inc/variables.xml` is its folder: `/usr/share/emulationstation/themes/es-theme-carbon/art`
+where that exists (Batocera), else `../es-theme-carbon/art` beside this theme (RetroBat, on
+Windows). The backgrounds are the theme's own.
 
 **Logos.** A tile shows `logos/<name>.svg` (else `.png`), 462 systems, drawn in white by
 `_inc/shaders/white.glsl`: every visible pixel of the colored logo turns white, which keeps its
@@ -422,8 +425,8 @@ were reviewed there (November 2026): the logos whose white silhouette loses its 
 for which a cut leaves more outline than the plain silhouette, were looked at one by one and
 sorted into the lists; the others keep their silhouette.
 
-**Backgrounds.** `tools/render-system-backgrounds.py` draws one picture per system, 354 names (every
-system of Batocera 43 on a Raspberry Pi 4, and those Carbon knows from other boards): the machine, inked and lit from behind, on a pier in front of a coastal
+**Backgrounds.** `tools/render-system-backgrounds.py` draws one picture per system, 393 names (every
+system of Batocera 43 on a Raspberry Pi 4, those of RetroBat, and those Carbon knows from other boards): the machine, inked and lit from behind, on a pier in front of a coastal
 city at sunset, with palms, in saturated pinks, oranges and purples over the theme's navy. The
 left stays dark for the texts and the very top for the top bar, the sky keeps its color behind
 the row of tiles, which are translucent, and a soft shade sits behind the system's name. Four moods of sky (`vice`, `miami`, `gold`, `night`) vary the row.

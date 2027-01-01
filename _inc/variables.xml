@@ -65,8 +65,8 @@
       Checked on the console's systems with tools/preview-logos.py.
     -->
     <homeLogoSize>0.86 0.5</homeLogoSize>
-    <logoCutDark>megadrive megadrive-japan gba msx msx1 msx2 msx2+ msxturbor msxlaserdisk pygame 3do atarilynx dragon32 dynax enterprise epic fallout1-ce gx4000 gzdoom lowresnx vis coleco lcdgames odyssey2 arcadia auto-retroachievements auto-verticalarcade cdogs colecovision eduke32 etlegacy fallout2-ce gbah genesis genh ggh gp32 hcl hurrican irem megacd model2 model3 mrboom neogeo64 openjazz pokemini powerbomberman pyxel residualvm retrobat scv solarus sonic3-air starship superbroswar teknoparrot thextech vpinball zaccariapinball</logoCutDark>
-    <logoCutGray>c64 c16 c20 c128 plus4 cplus4 atari gong kaneko msu-md neogeomvs segacd snesh trs-80 arduboy nintendo auto-strategy advision auto-favorites auto-lightgun lightgun bennugd capcom cps2 gbch internet nesh openbor pinballfx3 plugnplay prboom sonic-mania tvgames</logoCutGray>
+    <logoCutDark>megadrive megadrive-japan gba msx msx1 msx2 msx2+ msxturbor msxlaserdisk pygame 3do atarilynx dragon32 dynax enterprise epic fallout1-ce gx4000 gzdoom lowresnx vis coleco lcdgames odyssey2 arcadia auto-retroachievements auto-verticalarcade cdogs colecovision eduke32 etlegacy fallout2-ce gbah genesis genh ggh gp32 hcl hurrican irem megacd model2 model3 mrboom neogeo64 openjazz pokemini powerbomberman pyxel residualvm retrobat scv solarus sonic3-air starship superbroswar teknoparrot thextech vpinball zaccariapinball ghostship psxarcade</logoCutDark>
+    <logoCutGray>c64 c16 c20 c128 plus4 cplus4 atari gong kaneko msu-md neogeomvs segacd snesh trs-80 arduboy nintendo auto-strategy advision auto-favorites auto-lightgun lightgun bennugd capcom cps2 gbch internet nesh openbor pinballfx3 plugnplay prboom sonic-mania tvgames exodos gba2players model1 rawthrills</logoCutGray>
     <logoAsName>auto-allgames pinballfx2</logoAsName>
     <fontTileName>0.036</fontTileName>
     <!--
@@ -176,11 +176,13 @@
     <fontHelp>0.022</fontHelp>
 
     <!--
-      System artwork: ours first (systems/<name>/), else that of Batocera's default theme, Carbon,
-      read in place on the console, never copied (docs/ARCHITECTURE.md#legal). The lookups
-      themselves are in views/system.xml.
+      System artwork: ours first (systems/<name>/), else that of the default theme, Carbon, read
+      in place, never copied (docs/ARCHITECTURE.md#legal). Batocera keeps Carbon in its system
+      folder; RetroBat, and any other system, beside this theme. The lookups themselves are in
+      views/system.xml.
     -->
-    <carbonArt>/usr/share/emulationstation/themes/es-theme-carbon/art</carbonArt>
+    <carbonArt>${themePath}/../es-theme-carbon/art</carbonArt>
+    <carbonArt if="exists('/usr/share/emulationstation/themes/es-theme-carbon/art')">/usr/share/emulationstation/themes/es-theme-carbon/art</carbonArt>
     <systemArtTint>${artTint}</systemArtTint>
   </variables>
 </theme>

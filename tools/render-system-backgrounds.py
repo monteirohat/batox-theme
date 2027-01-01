@@ -957,6 +957,14 @@ def linked(page, body, buttons, lit):
     return first + [Box(96, 60, 60, 6, 4, "#1A1A1E", r=3, rot=10)] + second
 
 
+def side_by_side(machine, cable, gap=226):
+    """Two of the same handheld (only its own boxes, no cartridge), joined by a cable."""
+    second = machine()
+    for box in second:
+        box.x += gap
+    return machine() + [Box(gap - 50, 44, 64, 5, 4, cable, r=2)] + second
+
+
 def game_watch(page, body, plate):
     """A pocket game with an LCD: a wide screen between two round buttons."""
     return [Box(0, 0, 190, 104, 10, body, r=10,
@@ -1092,14 +1100,14 @@ def wiiu(page):
                 screens=[("top", 66, 20, 118, 72, "#7BE0FF")])]
 
 
-def switch(page):
+def switch(page, joycons=("#00B7EB", "#FF4554"), lit="#FF8FB1"):
     def joycon(x, color, stick_y, left):
         dots = [circ(18, 62, 3.6, "#17171B"), circ(18, 78, 3.6, "#17171B"), circ(10, 70, 3.6, "#17171B"), circ(26, 70, 3.6, "#17171B")]
         return Box(x, 0, 36, 100, 10, color, r=14, top=[circ(18, stick_y, 8, "#17171B")] + [d if left else d for d in dots])
-    return [joycon(-38, "#00B7EB", 28, True),
-            Box(0, 0, 170, 100, 9, "#1B1B20", r=4, top=[rect(8, 8, 154, 84, screen(page, "#FF8FB1", "#6A55B8"), r=2)],
-                screens=[("top", 8, 8, 154, 84, "#FF8FB1")]),
-            joycon(172, "#FF4554", 60, False)]
+    return [joycon(-38, joycons[0], 28, True),
+            Box(0, 0, 170, 100, 9, "#1B1B20", r=4, top=[rect(8, 8, 154, 84, screen(page, lit, "#6A55B8"), r=2)],
+                screens=[("top", 8, 8, 154, 84, lit)]),
+            joycon(172, joycons[1], 60, False)]
 
 
 def xbox(page):
@@ -1212,6 +1220,8 @@ SIGNS = {
     "record": lambda: [neon("M100,30a54,54 0 1 0 0.1,0Z", "#FF4F9A", 3), neon("M100,62a22,22 0 1 0 0.1,0Z", "#FF4F9A", 8)],
     "camera": lambda: [neon("M30,54h36l10,-16h48l10,16h36v86h-140Z", "#5FE0FF", 3), neon("M100,70a26,26 0 1 0 0.1,0Z", "#FF4F9A", 3)],
     "picture": lambda: [neon("M30,30h140v110h-140Z", "#5FE0FF", 3), neon("M44,124l34,-40l22,24l18,-16l38,32", "#FF4F9A", 3), neon("M136,58h0.1", "#FFD36E", 8)],
+    "mic": lambda: [neon("M100,20a24,24 0 0 1 24,24v30a24,24 0 0 1 -48,0v-30a24,24 0 0 1 24,-24Z", "#FF4F9A", 3),
+                    neon("M58,70a42,42 0 0 0 84,0M100,112v34M74,148h52", "#5FE0FF", 3)],
     "globe": lambda: [neon("M100,24a60,60 0 1 0 0.1,0ZM40,84h120M100,24c-34,36 -34,84 0,120M100,24c34,36 34,84 0,120", "#5FE0FF", 2.6)],
     "pad": lambda: [neon("M52,54h96a30,30 0 0 1 0,60h-96a30,30 0 0 1 0,-60Z", "#FF4F9A", 3), neon("M62,84h24M74,72v24", "#5FE0FF", 3),
                     neon("M126,76h0.1M142,92h0.1", "#FFD36E", 6)],
@@ -1283,11 +1293,17 @@ put("gbch", gbc)
 put("gbah", gba)
 put("gb2players", lambda p: linked(p, "#C6C4BA", "#A6245C", ("#B5C96A", "#5E7A32")))
 put("gbc2players", lambda p: linked(p, "#6A4FB0", "#2A2A32", GREEN_LIT))
+put("gba2players", lambda p: side_by_side(lambda: handheld(p, "#5B4BB5", GREEN_LIT, buttons=2, btn="#C9C9D2", wide=.44, cart_color=None), "#1A1A1E"))
+put("ndsmultiplayer", lambda p: side_by_side(lambda: nds(p, "#F4F4F7")[:2], "#F4F4F7"))
 put("3ds 3dsen", nintendo3ds)
+put("colortvgame", lambda p: [Box(0, 0, 220, 110, 34, "#F28C28", r=8,
+                                  top=[rect(12, 12, 196, 40, "#EDEDF0", r=4), circ(36, 82, 15, "#EDEDF0"), circ(184, 82, 15, "#EDEDF0"),
+                                       grid(74, 72, 4, 1, 14, 18, 5, "#17171B")])])
 put("gc", gamecube)
 put("wii", wii)
 put("wiiu", wiiu)
 put("switch", switch)
+put("switch2", lambda p: switch(p, ("#2A2A32", "#2A2A32"), "#3B8CFF"))
 put("virtualboy", virtualboy)
 put("gameandwatch gw", lambda p: game_watch(p, "#C9A227", "#8E1F2B"))
 put("lcdgames", lambda p: game_watch(p, "#C9C9D2", "#2743B8"))
@@ -1337,11 +1353,14 @@ put("atarilynx", lambda p: handheld(p, "#3A3B44", AMBER_LIT, w=240, d=100, r=18,
 put("colecovision", lambda p: docked_console(p, BLACK, "#C9C9D2", "#17171B"))
 put("intellivision", lambda p: docked_console(p, "#6B4426", "#C9A227", "#2A2118"))
 put("vectrex", vectrex)
+put("laseractive", lambda p: disc_console(p, "#1B1B20", None, "#C9A227", "#17171B", PADS[:3], w=260, d=200, h=62, r=3, tray=True, ridges=True))
+put("playdia", lambda p: disc_console(p, "#2743B8", "#3B5BD9", "#F2C230", "#2743B8", ("#F2C230", "#3FA65A"), w=190, d=190, h=34, r=16))
 
 # Consoles with cartridges, most of them from the first years
 put("channelf", lambda p: cart_console(p, "#3A2A1A", "#C9A227", "#F2C230", "#F2C230", stick=True, wood=True))
 put("odyssey2 videopac videopacplus", lambda p: keyboard(p, "#C9C9D2", BLACK, "#3A3B44", fkeys="#D9303A", w=220, d=130, deck="cart"))
 put("astrocade", lambda p: cart_console(p, "#3A2A1A", BLACK, "#C9A227", BLACK, wood=True, switches=4, stick=True))
+put("studio2", lambda p: docked_console(p, "#D9C48E", "#8F8473", "#3A2E28"))
 put("arcadia apfm1000 vc4000 sv8000 pv1000 pv2000", lambda p: docked_console(p, "#D8D6D1", BLACK, "#3A3B44"))
 put("cassettevision scv multivision ctvboy", lambda p: cart_console(p, "#D8D6D1", "#C4161C", "#2E7BD9", BLACK, ("#F2C230", "#D9303A"), switches=4))
 put("creativision", lambda p: docked_console(p, "#EFEDE6", "#6B4426", "#D9303A"))
@@ -1370,6 +1389,12 @@ put("naomi2 atomiswave systemsp hikaru triforce lindbergh namco2x6 teknoparrot",
 put("cps1 cps2 cps3 capcom", lambda p: cabinet(p, "#16224F", "#F2C230", ("#3B2A8C", "#0B0B2A"), ("#F2C230", "#D9303A"), ((20, 14, "#F2C230"), (40, 8, "#D9303A"))))
 put("model2 model3 segastv", lambda p: cabinet(p, "#EDEDF0", "#2743B8", ("#3B5BD9", "#0B0B2A"), ("#2743B8", "#7BE0FF"), ((20, 14, "#2743B8"), (40, 8, "#7BE0FF"))))
 put("namco22 gaelco igs irem cave", lambda p: cabinet(p, "#2A1A3A", "#F03C72", ("#5A1680", "#12071F"), ("#F03C72", "#FFC25E"), ((18, 12, "#F03C72"), (36, 8, "#7BE0FF"))))
+put("model1 segasystem32", lambda p: cabinet(p, "#EDEDF0", "#D9303A", ("#3B8CFF", "#0B2A4A"), ("#D9303A", "#FFC25E"), ((20, 14, "#D9303A"), (40, 8, "#2743B8"))))
+put("namco10 namco11 namco12 namco3xx", lambda p: cabinet(p, "#17171B", "#D9303A", ("#F2542C", "#3A1014"), ("#D9303A", "#FFC25E"), ((20, 14, "#D9303A"), (40, 8, "#F28C28"))))
+put("konami573 konamigq konamigv konamitwinkle", lambda p: cabinet(p, "#3A3B44", "#F28C28", ("#F03C72", "#3B2A8C"), ("#F28C28", "#D9303A"), ((20, 14, "#F28C28"), (40, 8, "#D9303A"))))
+put("taitofx1 taitognet tecmotps", lambda p: cabinet(p, "#16224F", "#7BE0FF", ("#3B8CFF", "#0B0B2A"), ("#2E7BD9", "#7BE0FF"), ((20, 14, "#7BE0FF"), (40, 8, "#EDEDF0"))))
+put("psxarcade zn1 zn2", lambda p: cabinet(p, "#25252B", "#2E7BD9", ("#6A55B8", "#0B0B2A"), ("#2E7BD9", "#F03C72"), ((18, 12, "#D9303A"), (34, 8, "#F2C230"), (46, 6, "#3FA65A"))))
+put("rawthrills", lambda p: cabinet(p, "#8E1F2B", "#FFC25E", ("#F2542C", "#12071F"), ("#F2542C", "#FFE27A"), ((20, 14, "#FFC25E"), (40, 8, "#17171B"))))
 put("neogeo64 mugen ikemen", lambda p: cabinet(p, "#8E1F2B", "#F2C230", ("#3B2A8C", "#0B0B2A"), ("#D9303A", "#F2C230"), ((20, 14, "#F2C230"),)))
 put("daphne singe dice", lambda p: cabinet(p, "#1B2A1B", "#3FA65A", ("#2E9E6B", "#06120A"), ("#3FA65A", "#B8F27A"), ((20, 14, "#3FA65A"), (40, 8, "#B8F27A"))))
 put("lightgun", lambda p: cabinet(p, "#3A1014", "#F28C28", ("#5A1680", "#12071F"), ("#F28C28", "#FFC25E"), ((20, 14, "#F28C28"),)))
@@ -1399,11 +1424,16 @@ put("laser310 cgenie camplynx tutor tvc bk rx78 p2000t vg5k", lambda p: keyboard
 put("enterprise", lambda p: keyboard(p, "#17171B", "#101014", "#3A3B44", fkeys="#3FA65A", stripe=True))
 put("samcoupe", lambda p: keyboard(p, "#EDEDF0", "#D5D5DC", "#8E8E98", fkeys="#2E7BD9", deck="floppy"))
 put("fm7 pc60 pc80 mz700 mz800 adam", lambda p: keyboard(p, "#D8D2C0", "#3A3B44", "#EDE8DA", fkeys="#3FA65A", w=260, d=146))
+put("aquarius", lambda p: keyboard(p, "#E4E2DA", "#17171B", "#2E7BD9", w=250, d=116, h=24, deck="cart", stick=False))
+put("pegasus", lambda p: keyboard(p, "#8A5A30", "#EDEDF0", "#17171B", w=236, d=130, h=34, r=4, stick=False))
 put("commanderx16", lambda p: keyboard(p, "#EDEDF0", "#3A3B44", "#D8D6D1", fkeys="#6A4FB0", stripe=True))
 
 # Computers with a monitor
 put("pc", lambda p: computer(p, "#D5D0C2", ("#2743B8", "#0B0F24"), text_screen((40, "#FFFFFF"), (70, "#FFFFFF"), (24, "#FFFFFF"), (56, "#FFD36E"), (30, "#FFFFFF"))))
 put("pc88 pc98 x1 fmtowns archimedes pcw", lambda p: computer(p, "#D8D2C0", ("#0B0F24", "#050816"), text_screen((60, "#B8F27A"), (36, "#B8F27A"), (70, "#B8F27A"), (22, "#B8F27A"))))
+put("exodos", lambda p: computer(p, "#D5D0C2", ("#14161F", "#050816"), text_screen((34, "#EDEDF0"), (64, "#EDEDF0"), (50, "#EDEDF0"), (18, "#FFD36E"))))
+put("exowin3x exowin9x", lambda p: computer(p, "#D5D0C2", ("#3FB8C9", "#14717F"), [rect(26, 24, 56, 40, "#E9ECF2", r=1, sw=.4), rect(26, 24, 56, 7, "#2743B8", r=1, sw=.4),
+                                                                                  rect(92, 26, 12, 12, "#FFD36E", r=1, sw=.4), rect(92, 46, 12, 12, "#FFD36E", r=1, sw=.4)]))
 put("x68000", lambda p: computer(p, "#3A3B44", ("#3B2A8C", "#0B0B2A"), [rect(34, 28, 22, 22, "#F03C72", r=1, sw=.4), rect(70, 46, 22, 22, "#7BE0FF", r=1, sw=.4)]))
 put("macintosh", lambda p: allinone(p, "#DDD6C2", ("#F4F4F0", "#B9BAC2")))
 put("pet mz80k mz2000 mz2500", lambda p: allinone(p, "#EDEDF0", GREEN_LIT, keys="#3A3B44", w=160, d=160, h=180))
@@ -1411,16 +1441,16 @@ put("pdp1", lambda p: allinone(p, "#8E9AA8", ("#B8F27A", "#06120A"), keys="#D8D6
 put("scummvm residualvm", lambda p: computer(p, "#D5D0C2", ("#3FA65A", "#0B2A1A"), [path("M30,70l20,-30l16,18l12,-10l22,22Z", fill="#0B2A1A", stroke="none"), circ(96, 34, 6, "#FFD36E", stroke="none")]))
 put("windows windows_installers steam gog epic eagames amazon heroic lutris flatpak linux android j2me",
     lambda p: computer(p, "#3A3B44", ("#3B8CFF", "#1B3F8C"), [rect(26, 24, 56, 40, "#E9ECF2", r=1.5, sw=.4), rect(26, 24, 56, 7, "#17171B", r=1.5, sw=.4), rect(88, 30, 24, 24, "#FFD36E", r=2, sw=.4)]))
-put("flash bennugd lutro solarus easyrpg vgmplay", pygame)
+put("flash bennugd lutro solarus easyrpg vgmplay love", pygame)
 put("pico8 tic80 lowresnx vircon32 wasm4 pyxel", lambda p: computer(p, "#F03C72", ("#1D2B53", "#0B0F24"),
     ["".join(rect(x, y, 9, 9, c, r=1, sw=.4) for x, y, c in ((34, 34, "#FFEC27"), (44, 34, "#FFEC27"), (44, 44, "#FF77A8"), (54, 44, "#FF77A8"), (64, 54, "#29ADFF"), (74, 54, "#29ADFF"), (84, 44, "#00E436")))]))
 
-# Games ported to Batocera: a computer of their time, the screen in a color of their own
-for i, names in enumerate(("abuse bstone cannonball cavestory cdogs cgenius corsixth devilutionx dxx-rebirth ecwolf eduke32 etlegacy",
-                           "fallout1-ce fallout2-ce fury gzdoom halflife hcl hurrican jazz2 odcommander openbor openjazz prboom mrboom",
-                           "quake quake2 quake3 raze reminiscence rott rtcw sdlpop sonic-mania sonic3-air sonicretro superbroswar",
-                           "thextech traider1 traider2 tyrian xrick zeldac boom3 dinothawr gemrb iortcw opengoal openlara pdark",
-                           "powerbomberman starship theforceengine tyrquake vitaquake2 xash3d_fwgs retrobat")):
+# Ported games: a computer of their time, the screen in a color of their own
+for i, names in enumerate(("abuse bstone cannonball cavestory cdogs cgenius corsixth devilutionx doom doom3 dxx-rebirth ecwolf eduke32 etlegacy",
+                           "fallout1-ce fallout2-ce fury ghostship gzdoom halflife hcl hurrican jazz2 odcommander openbor openjazz prboom mrboom",
+                           "2ship bsyndrome quake quake2 quake3 raze reminiscence rott rtcw sdlpop sonic-mania sonic3-air sonicretro superbroswar",
+                           "dusklight soh thextech traider1 traider2 tyrian xrick zeldac boom3 dinothawr gemrb iortcw opengoal openlara pdark",
+                           "n64recomp powerbomberman recomp starship theforceengine tyrquake vitaquake2 xash3d_fwgs retrobat")):
     glass = (("#F2542C", "#3A1014"), ("#3FB8C9", "#1B3F8C"), ("#F03C72", "#3B2A8C"), ("#B8F27A", "#0B2A1A"), ("#FFD36E", "#5A1E55"))[i]
     put(names, lambda p, glass=glass: computer(p, "#D5D0C2", glass, [path("M30,74l18,-34l14,20l12,-12l26,26Z", fill="#0B0F24", stroke="none", op=.75)]))
 
@@ -1434,6 +1464,7 @@ put("auto-verticalarcade", neon_sign("vertical"), "night")
 put("auto-wheel", neon_sign("wheel"), "night")
 put("collections custom-collections", neon_sign("folder"), "night")
 put("favorites", favorites, "night")
+put("karaoke", neon_sign("mic"), "night")
 put("library", neon_sign("book"), "night")
 put("moonlight", neon_sign("moon"), "night")
 put("recordings", neon_sign("record"), "night")

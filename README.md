@@ -16,7 +16,7 @@ one thin white frame on what is selected.
   into a card with its number of games; its name, maker and year sit beside it, and a panel with
   your favorites, games played, play time, last day played and most played game fades in after
   a second.
-- **A picture per system.** Every system of Batocera has its own background, drawn for this
+- **A picture per system.** Every system of Batocera and RetroBat has its own background, drawn for this
   theme: the machine on a pier in front of a coastal city at sunset. The best-known consoles,
   handhelds and computers have a drawing of their own; the others share one with their family
   (an arcade cabinet, a home computer, a handheld), in their own colors; collections get a neon
@@ -35,10 +35,12 @@ one thin white frame on what is selected.
 
 ## Requirements
 
-- Batocera 43 or newer (made and tested on 43.1, on a Raspberry Pi 4).
+- Batocera 43 or newer (made and tested on 43.1, on a Raspberry Pi 4). It also supports
+  [RetroBat](https://www.retrobat.org), whose EmulationStation is the same, but isn't tested
+  there by its author: tell what looks wrong.
 - A 16:9 screen, 1080p or 720p. Smaller and 4:3 screens are not tuned yet.
-- Batocera's default theme, Carbon, left installed (it always is): the systems' logos are read
-  from it.
+- The default theme, Carbon, left installed: the systems' logos are read from it. Batocera always
+  has it; on RetroBat, keep the `es-theme-carbon` folder beside this theme's.
 
 ## Install
 
@@ -47,7 +49,8 @@ one thin white frame on what is selected.
 2. Unpack it into `/userdata/themes` on the console (the `share/themes` folder over the
    network), so the theme is at `/userdata/themes/batox-theme`. With
    [BatoX](https://github.com/monteirohat/batox), install the ZIP from its EmulationStation
-   screen instead.
+   screen instead. On RetroBat, unpack it into
+   `RetroBat\emulationstation\.emulationstation\themes`.
 3. On the console: Main menu > User interface settings > Theme set > batox-theme.
 
 To update, replace the folder with the new release's.
@@ -70,7 +73,7 @@ supports.
 - **A machine drawn wrong, or too generic?** Many systems share a family's drawing; tell which
   one deserves its own. The same for a system logo that doesn't read well in white: see
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#per-system-artwork).
-- **Size**: about 36 MB, nearly all of it the systems' pictures.
+- **Size**: about 40 MB, nearly all of it the systems' pictures.
 - **Batocera's own image** still shows as the console boots and, on a Raspberry Pi, while a
   game starts: it belongs to the system, not to a theme.
 - **Notifications** appear at the top center: their place belongs to EmulationStation.
@@ -106,7 +109,7 @@ loading screen is set in Mr Dafoe, by Sudtipos (SIL Open Font License).
 
 The systems' logos are those of Batocera's default
 theme, Carbon (CC BY-NC-SA, by Fabrice Caruso and its contributors). The theme reads them where
-Batocera installs them and ships none; it only draws the logos in white.
+Batocera or RetroBat installs them and ships none; it only draws the logos in white.
 
 The theme takes inspiration from console home screens and from the mood of sunset city art, but
 uses none of their assets. It is not affiliated with any console maker or game publisher, nor

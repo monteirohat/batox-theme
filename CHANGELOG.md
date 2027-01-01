@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **40 more systems with a picture**: the 24 of RetroBat's list that had none (LaserActive, Sega
+  System 32 and Model 1, Aquarius, Playdia, Studio II, Pegasus, eXoDOS, Doom, Ship of
+  Harkinian...) and 16 its Carbon theme knows (Namco System 10 to 12, Konami GQ and GV, Taito
+  G-NET, ZN-1 and ZN-2, Switch 2...).
+
+### Fixed
+
+- **RetroBat**: no system showed its logo, because the theme looked for Carbon only where
+  Batocera keeps it. It now also finds it beside itself
+  ([#1](https://github.com/monteirohat/batox-theme/issues/1)).
+- **Home**: the logos of eXoDOS, Game Boy Advance 2 Players, Model 1, Raw Thrills, PSX Arcade and
+  Ghostship would show as a white blob; their plate is cut.
+
 ## [1.2.0] - 2026-11-22
 
 The screenshot of each game in the list, and every system's logo reviewed. It also gathers the
