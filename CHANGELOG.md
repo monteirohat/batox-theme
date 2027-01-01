@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-01
+
+Support for RetroBat: its logos are found, and every system it lists has a picture.
+
 ### Added
 
 - **40 more systems with a picture**: the 24 of RetroBat's list that had none (LaserActive, Sega
@@ -95,7 +99,8 @@ The first version: the home, the game list, the menus and the top bar, for Batoc
   push, and a `v*` tag publishes the release ZIP.
 - The Inter font (SIL Open Font License); the theme itself is under the MIT license.
 
-[Unreleased]: https://github.com/monteirohat/batox-theme/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/monteirohat/batox-theme/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/monteirohat/batox-theme/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/monteirohat/batox-theme/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/monteirohat/batox-theme/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/monteirohat/batox-theme/releases/tag/v1.0.0
